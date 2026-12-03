@@ -69,3 +69,14 @@ acct.deposit(50)
 acct.withdraw(30)
 print(acct.balance)   # 120
 print(acct)
+
+#problem 5
+def sum_digits(n):
+    if n == 0:
+        return 0
+    return n % 10 + sum_digits(n // 10)
+
+print(sum_digits(1234))
+print(sum_digits(9045))
+print(sum_digits(7))
+print(sum_digits(0))
