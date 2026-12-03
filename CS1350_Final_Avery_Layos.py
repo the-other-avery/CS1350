@@ -29,5 +29,43 @@ print(compare_playlists(
     ["Hello", "Respect", "Yesterday", "Jolene"]
 ))
 
+#problem 3
 def find_phone_numbers(text):
     return re.findall(r"\d{3}-\d{3}-\d{4}", text)
+
+text = """
+Call 303-555-1234 or 720-555-9876 after 5pm.
+Office ext. 4521, old fax 303-555-12.
+"""
+
+print(find_phone_numbers(text))
+print(find_phone_numbers("no numbers here"))
+
+#problem 4
+class BankAccount:
+    def __init__(self, owner: str, balance: float = 0):
+        if balance < 0:
+            raise ValueError("Balance cannot be negative")
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("Deposit amount must be positive")
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("Withdrawal amount must be positive")
+        if amount > self.balance:
+            raise ValueError("Insufficient funds")
+        self.balance -= amount
+
+    def __repr__(self):
+        return f"BankAccount('{self.owner}', {self.balance:.2f})"
+
+acct = BankAccount("Ann", 100)
+acct.deposit(50)
+acct.withdraw(30)
+print(acct.balance)   # 120
+print(acct)
